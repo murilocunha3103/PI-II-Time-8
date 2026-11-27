@@ -1,4 +1,5 @@
-// Autor: Arquivo fornecido pela disciplina Introdução às Tecnologias Web (Aula 10 - Backend integrado
+// Autor: Arthur de Senna Nardi Cortina, Gabriel Passarela, João Victor Nunes, Kevin Eziquiel e Murilo Xavier
+// Arquivo fornecido pela disciplina Introdução às Tecnologias Web (Aula 10 - Backend integrado
 // ao Oracle Database, Prof. José Guilherme Picolo). Incluído no projeto por Arthur de Senna Nardi Cortina,
 // sem alterações no código: ele centraliza a conexão com o Oracle (pool de conexões) para todas as rotas.
 //

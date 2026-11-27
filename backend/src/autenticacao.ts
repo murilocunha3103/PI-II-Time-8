@@ -1,4 +1,4 @@
-// Autor: Arthur de Senna Nardi Cortina
+// Autor: Arthur de Senna Nardi Cortina, Gabriel Passarela, João Victor Nunes, Kevin Eziquiel e Murilo Xavier
 //
 // Autenticação da API (Reunião 5).
 //

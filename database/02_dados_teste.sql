@@ -1,8 +1,10 @@
--- Autor: Arthur de Senna Nardi Cortina (modelagem do banco de dados do grupo, Estudos de Banco de Dados I)
+-- Autor: Arthur de Senna Nardi Cortina, Gabriel Passarela, João Victor Nunes e Murilo Xavier 
+-- (modelagem do banco de dados do grupo, Estudos de Banco de Dados I)
 -- ============================================================================
 -- Projeto Integrador II - Sistema de Acompanhamento de Demandas de Desenvolvimento
 -- Time 8 | Estudos de Banco de Dados I | PUC-Campinas | Engenharia de Software
 -- Script 02 - Dados de teste (mesmos dados de teste da API da Reunião 4)
+-- Versão com 5 projetos: o 5o (Painel de Eventos) não tem demandas, só vínculos.
 -- ============================================================================
 --
 -- Rode este script UMA vez, logo depois do 01. Para recriar tudo do zero: 00 -> 01 -> 02.
@@ -49,6 +51,8 @@ insert into usuario (nome, email, senha_hash, id_perfil) values ('Kevin Lima', '
 insert into projeto (nome, descricao) values ('Sistema de Acompanhamento de Demandas', 'Projeto Integrador II - sistema de acompanhamento de demandas de desenvolvimento.');
 insert into projeto (nome, descricao) values ('Portal do Aluno', 'Portal web para consulta de notas, matrículas e disciplinas.');
 insert into projeto (nome, descricao) values ('App de Biblioteca', 'Aplicativo para consulta e reserva de livros da biblioteca.');
+insert into projeto (nome, descricao) values ('App de Laboratio', 'Aplicativo para consultar e reservas laboratorios disponiveis. ');
+insert into projeto (nome, descricao) values ('Painel de Eventos', 'Painel para cadastro e divulgação de eventos acadêmicos.');
 insert into projeto_usuario (id_projeto, id_usuario) values (1, 1);
 insert into projeto_usuario (id_projeto, id_usuario) values (1, 2);
 insert into projeto_usuario (id_projeto, id_usuario) values (1, 3);
@@ -60,6 +64,11 @@ insert into projeto_usuario (id_projeto, id_usuario) values (2, 5);
 insert into projeto_usuario (id_projeto, id_usuario) values (3, 2);
 insert into projeto_usuario (id_projeto, id_usuario) values (3, 3);
 insert into projeto_usuario (id_projeto, id_usuario) values (3, 4);
+insert into projeto_usuario (id_projeto, id_usuario) values (4, 1);
+insert into projeto_usuario (id_projeto, id_usuario) values (4, 2);
+insert into projeto_usuario (id_projeto, id_usuario) values (4, 5);
+insert into projeto_usuario (id_projeto, id_usuario) values (5, 1);
+insert into projeto_usuario (id_projeto, id_usuario) values (5, 4);
 
 -- Demandas (18) --------------------------------------------------------------
 insert into demanda (titulo, descricao, id_tipo, id_prioridade, id_status, id_projeto, id_responsavel, data_criacao, data_atualizacao, prazo)

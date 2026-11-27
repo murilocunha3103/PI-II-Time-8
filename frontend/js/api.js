@@ -1,4 +1,4 @@
-// Autor: Arthur de Senna Nardi Cortina
+// Autor: Arthur de Senna Nardi Cortina, Gabriel Passarela, João Victor Nunes, Kevin Eziquiel e Murilo Xavier
 //
 // Todas as chamadas da página para a API (backend) ficam neste arquivo, como na Aula 08: as telas
 // não conhecem endereços nem detalhes do fetch, só chamam as funções abaixo (listarDemandasApi,

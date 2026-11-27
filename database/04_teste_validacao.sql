@@ -1,4 +1,5 @@
--- Autor: Arthur de Senna Nardi Cortina (modelagem do banco de dados do grupo, Estudos de Banco de Dados I)
+-- Autor: Arthur de Senna Nardi Cortina, Gabriel Passarela, João Victor Nunes e Murilo Xavier
+-- (modelagem do banco de dados do grupo, Estudos de Banco de Dados I)
 -- ============================================================================
 -- Projeto Integrador II - Sistema de Acompanhamento de Demandas de Desenvolvimento
 -- Time 8 | Estudos de Banco de Dados I | PUC-Campinas | Engenharia de Software
@@ -171,8 +172,8 @@ begin
   conta('B04', q'[A tabela status_demanda tem 5 registros]', q'[select count(*) from status_demanda]', 5);
   conta('B05', q'[A tabela transicao_status tem 7 registros]', q'[select count(*) from transicao_status]', 7);
   conta('B06', q'[A tabela usuario tem 5 registros]', q'[select count(*) from usuario]', 5);
-  conta('B07', q'[A tabela projeto tem 3 registros]', q'[select count(*) from projeto]', 3);
-  conta('B08', q'[A tabela projeto_usuario tem 11 registros]', q'[select count(*) from projeto_usuario]', 11);
+  conta('B07', q'[A tabela projeto tem 5 registros]', q'[select count(*) from projeto]', 5);
+  conta('B08', q'[A tabela projeto_usuario tem 16 registros]', q'[select count(*) from projeto_usuario]', 16);
   conta('B09', q'[A tabela demanda tem 18 registros]', q'[select count(*) from demanda]', 18);
   conta('B10', q'[A tabela comentario tem 8 registros]', q'[select count(*) from comentario]', 8);
   conta('B11', q'[A tabela historico_demanda tem 28 registros]', q'[select count(*) from historico_demanda]', 28);
@@ -182,8 +183,8 @@ begin
   conta('B15', q'[Status corretos; só Concluída e Cancelada são finalizados]', q'[select count(*) from status_demanda where (id_status, nome, ordem, finalizado) in ((1, 'Aberta', 1, 'N'), (2, 'Em andamento', 2, 'N'), (3, 'Em revisão', 3, 'N'), (4, 'Concluída', 4, 'S'), (5, 'Cancelada', 5, 'S'))]', 5);
   conta('B16', q'[As 7 transições do ciclo de vida estão cadastradas]', q'[select count(*) from transicao_status where (id_status_origem, id_status_destino) in ((1, 2), (2, 3), (3, 4), (3, 2), (1, 5), (2, 5), (3, 5))]', 7);
   conta('B17', q'[Os 5 usuários têm e-mail e perfil corretos]', q'[select count(*) from usuario u join perfil p on p.id_perfil = u.id_perfil where (u.email, p.nome) in (('arthur@dominio.com', 'Administrador'), ('murilo@dominio.com', 'Líder de Projeto'), ('joao@dominio.com', 'Líder de Projeto'), ('gabriel@dominio.com', 'Membro da Equipe'), ('kevin@dominio.com', 'Membro da Equipe'))]', 5);
-  conta('B18', q'[Os 3 projetos têm os nomes corretos]', q'[select count(*) from projeto where nome in ('Sistema de Acompanhamento de Demandas', 'Portal do Aluno', 'App de Biblioteca')]', 3);
-  texto('B19', q'[Vínculos por projeto: 5 no projeto 1, 3 no projeto 2 e 3 no projeto 3]', q'[select listagg(qtd, '/') within group (order by id_projeto) from (select id_projeto, count(*) qtd from projeto_usuario group by id_projeto)]', q'[5/3/3]');
+  conta('B18', q'[Os 5 projetos têm os nomes corretos]', q'[select count(*) from projeto where nome in ('Sistema de Acompanhamento de Demandas', 'Portal do Aluno', 'App de Biblioteca', 'App de Laboratio', 'Painel de Eventos')]', 5);
+  texto('B19', q'[Vínculos por projeto: 5, 3, 3, 3 e 2 nos projetos 1 a 5]', q'[select listagg(qtd, '/') within group (order by id_projeto) from (select id_projeto, count(*) qtd from projeto_usuario group by id_projeto)]', q'[5/3/3/3/2]');
   texto('B20', q'[Demandas por projeto: 10 no projeto 1, 5 no projeto 2 e 3 no projeto 3]', q'[select listagg(qtd, '/') within group (order by id_projeto) from (select id_projeto, count(*) qtd from demanda group by id_projeto)]', q'[10/5/3]');
   conta('B21', q'[Demandas sem responsável: 3]', q'[select count(*) from demanda where id_responsavel is null]', 3);
   conta('B22', q'[Demandas sem prazo: 1]', q'[select count(*) from demanda where prazo is null]', 1);
@@ -197,7 +198,7 @@ begin
   texto('Q05', q'[Dashboard: próximas do prazo (não finalizadas, prazo em até 7 dias) = demandas 1,2,4,10,11,13,16]', q'[select listagg(d.id_demanda, ',') within group (order by d.id_demanda) from demanda d join status_demanda s on s.id_status = d.id_status where s.finalizado = 'N' and d.prazo between trunc(sysdate) and trunc(sysdate) + 7]', q'[1,2,4,10,11,13,16]');
   conta('Q06', q'[Login válido: gabriel@dominio.com com a senha correta devolve 1 usuário, perfil Membro da Equipe]', q'[select count(*) from usuario u where u.email = 'gabriel@dominio.com' and u.id_perfil = 3 and u.senha_hash = lower(rawtohex(standard_hash('Membro@123', 'SHA256')))]', 1);
   conta('Q07', q'[Login com senha errada não devolve nenhum usuário]', q'[select count(*) from usuario where email = 'gabriel@dominio.com' and senha_hash = lower(rawtohex(standard_hash('SenhaErrada1', 'SHA256')))]', 0);
-  texto('Q08', q'[Projetos visíveis ao usuário 4 (Gabriel) = projetos 1,3]', q'[select listagg(p.id_projeto, ',') within group (order by p.id_projeto) from projeto p join projeto_usuario pu on pu.id_projeto = p.id_projeto where pu.id_usuario = 4]', q'[1,3]');
+  texto('Q08', q'[Projetos visíveis ao usuário 4 (Gabriel) = projetos 1,3,5]', q'[select listagg(p.id_projeto, ',') within group (order by p.id_projeto) from projeto p join projeto_usuario pu on pu.id_projeto = p.id_projeto where pu.id_usuario = 4]', q'[1,3,5]');
   conta('Q09', q'[Ciclo de vida: Aberta → Em revisão NÃO é permitida (0 linhas)]', q'[select count(*) from transicao_status where id_status_origem = 1 and id_status_destino = 3]', 0);
   conta('Q10', q'[Ciclo de vida: Em revisão → Em andamento é permitida (1 linha)]', q'[select count(*) from transicao_status where id_status_origem = 3 and id_status_destino = 2]', 1);
   texto('Q11', q'[Busca por “login” no título ou na descrição = demandas 1,9]', q'[select listagg(id_demanda, ',') within group (order by id_demanda) from demanda where lower(titulo) like '%login%' or lower(descricao) like '%login%']', q'[1,9]');

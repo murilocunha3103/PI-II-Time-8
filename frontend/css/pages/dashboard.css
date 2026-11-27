@@ -1,6 +1,18 @@
 /* Autor: Arthur de Senna Nardi Cortina */
 /* CSS da tela: dashboard */
+/*
+ * Folha de estilos exclusiva da tela de Dashboard.
+ * Estilos globais (cores, espaçamentos, tipografia) vêm de variables.css e base/.
+ * Este arquivo define apenas o layout e os componentes específicos do dashboard.
+ */
 
+/* ===================================================================
+   BARRA DE NAVEGAÇÃO
+   Barra superior padronizada (mesma em todas as telas do sistema):
+   nome do sistema à esquerda e links de navegação à direita.
+   =================================================================== */
+
+/* Organiza nome do sistema e links lado a lado, centralizados verticalmente */
 .barra-navegacao {
   display: flex;
   align-items: center;
@@ -10,6 +22,7 @@
   padding: var(--espaco-medio) var(--espaco-grande);
 }
 
+/* Nome do sistema: fonte de destaque, em maiúsculas e levemente espaçado */
 .nome-sistema {
   font-family: var(--fonte-destaque);
   font-size: var(--tamanho-titulo-pequeno);
@@ -19,11 +32,13 @@
   letter-spacing: 1px;
 }
 
+/* Agrupa os links de navegação com espaçamento uniforme */
 .links-navegacao {
   display: flex;
   gap: var(--espaco-grande);
 }
 
+/* Links sem sublinhado; a cor muda ao passar o mouse */
 .links-navegacao a {
   text-decoration: none;
   color: var(--cor-texto-claro);
@@ -34,27 +49,36 @@
   color: var(--cor-primaria);
 }
 
+/* Destaca o link da página atual (classe aplicada pelo HTML) */
 .link-ativo {
   color: var(--cor-primaria) !important;
 }
 
+/* Texto com o nome do usuário logado, em tamanho pequeno */
 .usuario-logado {
   font-size: var(--tamanho-texto-pequeno);
   color: var(--cor-texto-claro);
 }
 
+/* ===================================================================
+   CONTEÚDO DA PÁGINA
+   =================================================================== */
+
+/* Área central com largura máxima, centralizada e com respiro nas laterais */
 .conteudo {
   max-width: 1100px;
   margin: 0 auto;
   padding: var(--espaco-grande);
 }
 
+/* Título principal da página ("Dashboard") */
 .conteudo h1 {
   font-family: var(--fonte-destaque);
   font-size: var(--tamanho-titulo-grande);
   color: var(--cor-texto);
 }
 
+/* Subtítulo explicativo logo abaixo do título */
 .descricao-pagina {
   font-size: var(--tamanho-texto-pequeno);
   color: var(--cor-texto-claro);
@@ -62,12 +86,19 @@
   margin-bottom: var(--espaco-grande);
 }
 
+/* ===================================================================
+   BARRA DE FILTROS
+   Usada para busca e filtros rápidos (apoio à leitura dos indicadores).
+   =================================================================== */
+
+/* Campos de filtro em linha, com espaçamento entre eles */
 .barra-filtros {
   display: flex;
   gap: var(--espaco-pequeno);
   margin-bottom: var(--espaco-medio);
 }
 
+/* Estilo comum a campos de texto e seleção */
 .barra-filtros input,
 .barra-filtros select {
   border: 1px solid var(--cor-borda);
@@ -77,16 +108,24 @@
   font-size: var(--tamanho-texto-pequeno);
 }
 
+/* O campo de busca ocupa o espaço restante da linha */
 .barra-filtros input {
   flex: 1;
 }
 
+/* ===================================================================
+   CARDS DE INDICADORES (totais)
+   Blocos com números grandes: total, abertas, em andamento etc.
+   =================================================================== */
+
+/* Grade que quebra linha automaticamente quando não há espaço */
 .grade-cards {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espaco-medio);
 }
 
+/* Cada card de indicador, com largura fixa de 220px */
 .card-indicador {
   background-color: var(--cor-fundo-card);
   border: 2px solid var(--cor-borda-forte);
@@ -95,12 +134,14 @@
   width: 220px;
 }
 
+/* Rótulo do indicador (ex.: "Em andamento") */
 .card-titulo {
   font-size: var(--tamanho-texto-pequeno);
   color: var(--cor-texto-claro);
   margin-bottom: 4px;
 }
 
+/* Valor numérico do indicador, em destaque */
 .card-valor {
   font-family: var(--fonte-destaque);
   font-size: var(--tamanho-titulo-grande);
@@ -108,8 +149,13 @@
   color: var(--cor-texto);
 }
 
-/* --- Reunião 5: seções novas do dashboard (prioridade, tipo e listas) --- */
+/* ===================================================================
+   REUNIÃO 5 – SEÇÕES NOVAS DO DASHBOARD
+   Indicadores por prioridade e tipo, além das listas de demandas
+   críticas em aberto e próximas do prazo.
+   =================================================================== */
 
+/* Título de cada seção (ex.: "Por prioridade") */
 .titulo-secao {
   font-family: var(--fonte-destaque);
   font-size: var(--tamanho-titulo-pequeno);
@@ -118,17 +164,20 @@
   margin-bottom: var(--espaco-pequeno);
 }
 
+/* Duas listas lado a lado; quebram para coluna em telas estreitas */
 .grade-listas {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espaco-medio);
 }
 
+/* Cada coluna da grade ocupa o espaço disponível, com largura mínima de 320px */
 .caixa-lista {
   flex: 1;
   min-width: 320px;
 }
 
+/* Caixa da lista: sem marcadores, com borda e cantos arredondados */
 .lista-destaque {
   list-style: none;
   background-color: var(--cor-fundo-card);
@@ -137,6 +186,7 @@
   padding: var(--espaco-pequeno) var(--espaco-medio);
 }
 
+/* Cada item empilha o título e o detalhe, separado por uma linha */
 .lista-destaque li {
   display: flex;
   flex-direction: column;
@@ -145,10 +195,12 @@
   font-size: var(--tamanho-texto-pequeno);
 }
 
+/* Remove a linha divisória do último item */
 .lista-destaque li:last-child {
   border-bottom: none;
 }
 
+/* Link da demanda: cor primária, em negrito, sem sublinhado até o hover */
 .lista-destaque a {
   color: var(--cor-primaria);
   font-weight: 600;
@@ -159,6 +211,7 @@
   text-decoration: underline;
 }
 
+/* Informações secundárias do item (prazo, responsável etc.) */
 .lista-destaque .detalhe-item {
   color: var(--cor-texto-claro);
 }

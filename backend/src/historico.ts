@@ -1,4 +1,4 @@
-// Autor: Arthur de Senna Nardi Cortina
+// Autor: Arthur de Senna Nardi Cortina, Gabriel Passarela, João Victor Nunes, Kevin Eziquiel e Murilo Xavier
 //
 // Registro do histórico de alterações (item 2.2.7 do Documento de Visão).
 //

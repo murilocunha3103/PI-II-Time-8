@@ -1,4 +1,4 @@
-// Autor: Arthur de Senna Nardi Cortina
+// Autor: Arthur de Senna Nardi Cortina, Gabriel Passarela, João Victor Nunes, Kevin Eziquiel e Murilo Xavier
 //
 // Consultas ao banco usadas por mais de uma rota: o SELECT padrão de demanda, a regra de
 // "quais projetos o usuário enxerga" e a leitura das tabelas de apoio (tipo, prioridade, status).

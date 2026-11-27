@@ -1,6 +1,18 @@
 /* Autor: Murilo Xavier Sarra da Cunha */
 /* CSS da tela: demandas-lista */
+/*
+ * Folha de estilos exclusiva da tela de Listagem de Demandas.
+ * Cores, espaçamentos, tipografia e raios vêm de variables.css.
+ * Este arquivo define o layout da lista, a tabela, a barra de filtros,
+ * a ordenação, as etiquetas de prioridade e status e as mensagens da lista.
+ */
 
+/* ===================================================================
+   BARRA DE NAVEGAÇÃO
+   Barra superior padronizada (igual em todas as telas do sistema).
+   =================================================================== */
+
+/* Nome do sistema à esquerda e links à direita, alinhados verticalmente */
 .barra-navegacao {
   display: flex;
   align-items: center;
@@ -10,6 +22,7 @@
   padding: var(--espaco-medio) var(--espaco-grande);
 }
 
+/* Nome do sistema: fonte de destaque, em maiúsculas e levemente espaçado */
 .nome-sistema {
   font-family: var(--fonte-destaque);
   font-size: var(--tamanho-titulo-pequeno);
@@ -19,11 +32,13 @@
   letter-spacing: 1px;
 }
 
+/* Agrupa os links de navegação com espaçamento uniforme */
 .links-navegacao {
   display: flex;
   gap: var(--espaco-grande);
 }
 
+/* Links sem sublinhado; mudam de cor ao passar o mouse */
 .links-navegacao a {
   text-decoration: none;
   color: var(--cor-texto-claro);
@@ -34,21 +49,29 @@
   color: var(--cor-primaria);
 }
 
+/* Destaca o link da página atual (classe aplicada pelo HTML) */
 .link-ativo {
   color: var(--cor-primaria) !important;
 }
 
+/* Nome do usuário logado, em tamanho pequeno */
 .usuario-logado {
-  font-size: var(--tamanho-texto-pequeno);
+  font-size: var(--tamanho-titulo-pequeno);
   color: var(--cor-texto-claro);
 }
 
+/* ===================================================================
+   CONTEÚDO E CABEÇALHO DA LISTA
+   =================================================================== */
+
+/* Área central com largura máxima de 1100px, centralizada */
 .conteudo {
   max-width: 1100px;
   margin: 0 auto;
   padding: var(--espaco-grande);
 }
 
+/* Título "Demandas" à esquerda e botão "Nova demanda" à direita */
 .cabecalho-lista {
   display: flex;
   justify-content: space-between;
@@ -56,12 +79,14 @@
   margin-bottom: var(--espaco-medio);
 }
 
+/* Título principal da página */
 .cabecalho-lista h1 {
   font-family: var(--fonte-destaque);
   font-size: var(--tamanho-titulo-grande);
   color: var(--cor-texto);
 }
 
+/* Botão de ação principal "Nova demanda" (leva ao formulário de cadastro) */
 .botao-nova-demanda {
   background-color: var(--cor-primaria);
   color: #FFFFFF;
@@ -76,12 +101,19 @@
   background-color: var(--cor-primaria-escura);
 }
 
+/* ===================================================================
+   BARRA DE FILTROS
+   Campos de busca e filtros (status, prioridade, tipo, responsável, projeto).
+   =================================================================== */
+
+/* Filtros em linha, com espaçamento entre eles */
 .barra-filtros {
   display: flex;
   gap: var(--espaco-pequeno);
   margin-bottom: var(--espaco-medio);
 }
 
+/* Estilo comum a campos de texto e seleção */
 .barra-filtros input,
 .barra-filtros select {
   border: 1px solid var(--cor-borda);
@@ -91,10 +123,64 @@
   font-size: var(--tamanho-texto-pequeno);
 }
 
+/* O campo de busca ocupa o espaço restante da linha */
 .barra-filtros input {
   flex: 1;
 }
 
+/* --- Reunião 5: a barra passa a quebrar de linha quando há muitos filtros --- */
+.barra-filtros {
+  flex-wrap: wrap;
+}
+
+/* Campo de busca textual com largura mínima, para continuar legível em telas menores */
+.barra-filtros input[type="text"] {
+  min-width: 260px;
+}
+
+/* Checkbox "Somente minhas demandas" com rótulo ao lado */
+.filtro-minhas {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--tamanho-texto-pequeno);
+  color: var(--cor-texto-claro);
+}
+
+/* ===================================================================
+   ORDENAÇÃO E CONTAGEM
+   =================================================================== */
+
+/* Linha acima da tabela com o seletor de ordenação */
+.barra-ordenacao {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-pequeno);
+  margin-bottom: var(--espaco-medio);
+  font-size: var(--tamanho-texto-pequeno);
+  color: var(--cor-texto-claro);
+}
+
+/* Seletor de ordenação (prioridade, data, prazo ou status) */
+.barra-ordenacao select {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-interativo);
+  padding: var(--espaco-pequeno);
+  font-family: var(--fonte-padrao);
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+/* Texto "X demandas encontradas", empurrado para a direita da linha */
+.contagem-resultados {
+  margin-left: auto;
+}
+
+/* ===================================================================
+   TABELA DE DEMANDAS
+   Cabeçalho destacado, linhas com divisórias e título como link.
+   =================================================================== */
+
+/* Tabela ocupa toda a largura, com bordas colapsadas e borda forte externa */
 .tabela-demandas {
   width: 100%;
   border-collapse: collapse;
@@ -102,6 +188,8 @@
   border: 2px solid var(--cor-borda-forte);
 }
 
+/* Cabeçalho da tabela: fundo levemente diferente e texto secundário,
+   conforme o Padrão Visual do grupo */
 .tabela-demandas th {
   text-align: left;
   font-size: var(--tamanho-texto-pequeno);
@@ -111,17 +199,26 @@
   border-bottom: 1px solid var(--cor-borda);
 }
 
+/* Células de dados com espaçamento e divisória inferior */
 .tabela-demandas td {
   padding: var(--espaco-pequeno) var(--espaco-medio);
   border-bottom: 1px solid var(--cor-borda);
   font-size: var(--tamanho-texto-pequeno);
 }
 
+/* Título da demanda como link: cor primária, sem sublinhado */
 .tabela-demandas a {
   color: var(--cor-primaria);
   text-decoration: none;
 }
 
+/* ===================================================================
+   ETIQUETAS (PRIORIDADE E STATUS)
+   As cores seguem o padrão do grupo: a mesma cor para a mesma prioridade
+   ou status em qualquer tela (tabela, dashboard, detalhes).
+   =================================================================== */
+
+/* Base comum a todas as etiquetas */
 .etiqueta {
   display: inline-block;
   padding: 2px var(--espaco-pequeno);
@@ -132,62 +229,29 @@
   color: #FFFFFF;
 }
 
+/* Cores de prioridade: Crítica, Alta, Média e Baixa */
 .etiqueta-critica  { background-color: var(--cor-prioridade-critica); }
 .etiqueta-alta     { background-color: var(--cor-prioridade-alta); }
 .etiqueta-media    { background-color: var(--cor-prioridade-media); }
 .etiqueta-baixa    { background-color: var(--cor-prioridade-baixa); }
 
+/* Cores de status: Aberta, Em andamento, Em revisão, Concluída e Cancelada */
 .etiqueta-aberta     { background-color: var(--cor-status-aberta); }
 .etiqueta-andamento  { background-color: var(--cor-status-andamento); }
 .etiqueta-revisao    { background-color: var(--cor-status-revisao); }
 .etiqueta-concluida  { background-color: var(--cor-status-concluida); }
+/* Demanda cancelada: texto riscado, conforme o Padrão Visual do grupo */
 .etiqueta-cancelada  { background-color: var(--cor-status-cancelada); text-decoration: line-through; }
 
+/* ===================================================================
+   MENSAGENS DA LISTA
+   =================================================================== */
+
 /* Linha exibida pelo JavaScript (demandas-lista.js) quando nenhuma demanda
-   corresponde aos filtros/busca aplicados */
+   corresponde aos filtros ou à busca aplicados */
 .linha-sem-resultado td {
   text-align: center;
   color: var(--cor-texto-claro);
   font-style: italic;
   padding: var(--espaco-grande);
-}
-
-/* --- Reunião 5: mais filtros, ordenação e contagem de resultados --- */
-
-/* Com mais filtros, a barra passa a quebrar de linha em telas menores */
-.barra-filtros {
-  flex-wrap: wrap;
-}
-
-.barra-filtros input[type="text"] {
-  min-width: 260px;
-}
-
-.filtro-minhas {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: var(--tamanho-texto-pequeno);
-  color: var(--cor-texto-claro);
-}
-
-.barra-ordenacao {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-pequeno);
-  margin-bottom: var(--espaco-medio);
-  font-size: var(--tamanho-texto-pequeno);
-  color: var(--cor-texto-claro);
-}
-
-.barra-ordenacao select {
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio-interativo);
-  padding: var(--espaco-pequeno);
-  font-family: var(--fonte-padrao);
-  font-size: var(--tamanho-texto-pequeno);
-}
-
-.contagem-resultados {
-  margin-left: auto;
 }

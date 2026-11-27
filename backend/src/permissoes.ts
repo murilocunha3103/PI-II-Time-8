@@ -1,4 +1,4 @@
-// Autor: Arthur de Senna Nardi Cortina
+// Autor: Arthur de Senna Nardi Cortina, Gabriel Passarela, João Victor Nunes, Kevin Eziquiel e Murilo Xavier
 //
 // Regras de permissão por perfil (item 2.1 do Documento de Visão). São funções simples, sem
 // acesso ao banco: recebem o usuário e os dados da demanda e respondem se a ação é permitida.

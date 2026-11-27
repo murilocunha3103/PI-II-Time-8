@@ -1,6 +1,18 @@
 /* Autor: Joao Victor Nunes Soares */
 /* CSS da tela: demanda-detalhes */
+/*
+ * Folha de estilos exclusiva da tela de Detalhes da Demanda.
+ * Cores, espaçamentos, tipografia e raios vêm de variables.css.
+ * Este arquivo define o layout do cabeçalho, do card da demanda,
+ * das etiquetas, dos botões, do histórico e dos comentários.
+ */
 
+/* ===================================================================
+   BARRA DE NAVEGAÇÃO
+   Barra superior padronizada (igual em todas as telas do sistema).
+   =================================================================== */
+
+/* Nome do sistema à esquerda e links à direita, alinhados verticalmente */
 .barra-navegacao {
   display: flex;
   align-items: center;
@@ -10,6 +22,7 @@
   padding: var(--espaco-medio) var(--espaco-grande);
 }
 
+/* Nome do sistema: fonte de destaque, em maiúsculas e levemente espaçado */
 .nome-sistema {
   font-family: var(--fonte-destaque);
   font-size: var(--tamanho-titulo-pequeno);
@@ -19,11 +32,13 @@
   letter-spacing: 1px;
 }
 
+/* Agrupa os links de navegação com espaçamento uniforme */
 .links-navegacao {
   display: flex;
   gap: var(--espaco-grande);
 }
 
+/* Links sem sublinhado; mudam de cor ao passar o mouse */
 .links-navegacao a {
   text-decoration: none;
   color: var(--cor-texto-claro);
@@ -34,21 +49,29 @@
   color: var(--cor-primaria);
 }
 
+/* Destaca o link da página atual (classe aplicada pelo HTML) */
 .link-ativo {
   color: var(--cor-primaria) !important;
 }
 
+/* Nome do usuário logado, em tamanho pequeno */
 .usuario-logado {
   font-size: var(--tamanho-texto-pequeno);
   color: var(--cor-texto-claro);
 }
 
+/* ===================================================================
+   CONTEÚDO DA PÁGINA
+   =================================================================== */
+
+/* Área central com largura máxima de 800px, centralizada */
 .conteudo {
   max-width: 800px;
   margin: 0 auto;
   padding: var(--espaco-grande);
 }
 
+/* Link "Voltar" no topo da página, sem sublinhado */
 .link-voltar {
   display: inline-block;
   font-size: var(--tamanho-texto-pequeno);
@@ -61,6 +84,12 @@
   color: var(--cor-primaria);
 }
 
+/* ===================================================================
+   CARD DA DEMANDA
+   Bloco principal com as informações da demanda selecionada.
+   =================================================================== */
+
+/* Caixa com fundo, borda e cantos arredondados */
 .card-demanda {
   background-color: var(--cor-fundo-card);
   border: 2px solid var(--cor-borda-forte);
@@ -69,6 +98,7 @@
   margin-bottom: var(--espaco-medio);
 }
 
+/* Cabeçalho do card: título à esquerda e etiquetas à direita */
 .cabecalho-demanda {
   display: flex;
   justify-content: space-between;
@@ -76,23 +106,27 @@
   margin-bottom: var(--espaco-pequeno);
 }
 
+/* Título da demanda (h1 dentro do cabeçalho) */
 .cabecalho-demanda h1 {
   font-family: var(--fonte-destaque);
   font-size: var(--tamanho-titulo-medio);
   color: var(--cor-texto);
 }
 
+/* Agrupa as etiquetas de prioridade e status lado a lado */
 .etiquetas-demanda {
   display: flex;
   gap: var(--espaco-pequeno);
 }
 
+/* Linhas de informação (responsável, prazo, projeto etc.) */
 .info-demanda {
   font-size: var(--tamanho-texto-pequeno);
   color: var(--cor-texto-claro);
   margin-bottom: 4px;
 }
 
+/* Título de cada seção dentro do card (ex.: "Histórico", "Comentários") */
 .subtitulo-secao {
   font-family: var(--fonte-destaque);
   font-size: var(--tamanho-titulo-pequeno);
@@ -101,6 +135,13 @@
   margin-bottom: var(--espaco-pequeno);
 }
 
+/* ===================================================================
+   ETIQUETAS (PRIORIDADE E STATUS)
+   Selos coloridos. As cores seguem o padrão do grupo: a mesma cor
+   para a mesma prioridade ou status em qualquer tela.
+   =================================================================== */
+
+/* Base comum a todas as etiquetas */
 .etiqueta {
   display: inline-block;
   padding: 2px var(--espaco-pequeno);
@@ -111,23 +152,34 @@
   color: #FFFFFF;
 }
 
+/* Cores de prioridade: Crítica, Alta, Média e Baixa */
 .etiqueta-critica { background-color: var(--cor-prioridade-critica); }
 .etiqueta-alta    { background-color: var(--cor-prioridade-alta); }
 .etiqueta-media   { background-color: var(--cor-prioridade-media); }
 .etiqueta-baixa   { background-color: var(--cor-prioridade-baixa); }
 
+/* Cores de status: Aberta, Em andamento, Em revisão, Concluída e Cancelada */
 .etiqueta-aberta     { background-color: var(--cor-status-aberta); }
 .etiqueta-andamento  { background-color: var(--cor-status-andamento); }
 .etiqueta-revisao    { background-color: var(--cor-status-revisao); }
 .etiqueta-concluida  { background-color: var(--cor-status-concluida); }
+/* Demanda cancelada: texto riscado, conforme o Padrão Visual do grupo */
 .etiqueta-cancelada  { background-color: var(--cor-status-cancelada); text-decoration: line-through; }
 
+/* ===================================================================
+   BOTÕES DE AÇÃO
+   Atualizar (principal), Editar (secundário) e Cancelar demanda (destrutivo),
+   seguindo o padrão do grupo.
+   =================================================================== */
+
+/* Linha de botões com espaçamento entre eles */
 .linha-botoes {
   display: flex;
   gap: var(--espaco-pequeno);
   margin-top: var(--espaco-medio);
 }
 
+/* Estilo comum aos três botões */
 .botao-atualizar,
 .botao-editar,
 .botao-cancelar-demanda {
@@ -140,6 +192,7 @@
   cursor: pointer;
 }
 
+/* Botão principal "Atualizar status": cor primária com texto branco */
 .botao-atualizar {
   background-color: var(--cor-primaria);
   color: #FFFFFF;
@@ -149,6 +202,7 @@
   background-color: var(--cor-primaria-escura);
 }
 
+/* Botão secundário "Editar": fundo transparente e borda fina */
 .botao-editar {
   background-color: transparent;
   border: 1px solid var(--cor-borda);
@@ -159,6 +213,7 @@
   background-color: var(--cor-fundo);
 }
 
+/* Botão destrutivo "Cancelar demanda": vermelho, com texto branco */
 .botao-cancelar-demanda {
   background-color: var(--cor-prioridade-critica);
   color: #FFFFFF;
@@ -168,6 +223,12 @@
   opacity: 0.9;
 }
 
+/* ===================================================================
+   HISTÓRICO E COMENTÁRIOS
+   Listas sem marcadores, com um item por linha.
+   =================================================================== */
+
+/* Histórico e comentários são listas verticais sem marcadores */
 .lista-historico,
 .lista-comentarios {
   list-style: none;
@@ -176,6 +237,7 @@
   gap: var(--espaco-pequeno);
 }
 
+/* Cada item com linha divisória embaixo */
 .lista-historico li,
 .lista-comentarios li {
   font-size: var(--tamanho-texto-pequeno);
@@ -184,6 +246,7 @@
   padding-bottom: var(--espaco-pequeno);
 }
 
+/* Formulário para registrar um novo comentário */
 .formulario-comentario {
   display: flex;
   flex-direction: column;
@@ -191,12 +254,14 @@
   margin-top: var(--espaco-medio);
 }
 
+/* Rótulo do campo de comentário */
 .formulario-comentario label {
   font-size: var(--tamanho-texto-pequeno);
   font-weight: 600;
   color: var(--cor-texto-claro);
 }
 
+/* Área de texto do comentário, redimensionável apenas na vertical */
 .formulario-comentario textarea {
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-interativo);
@@ -206,16 +271,19 @@
   resize: vertical;
 }
 
+/* Borda vermelha quando o campo tem erro de validação (ex.: comentário vazio) */
 .formulario-comentario textarea.campo-invalido {
   border-color: var(--cor-erro);
 }
 
+/* Mensagem de erro abaixo do campo; reserva altura mínima para não "pular" a tela */
 .formulario-comentario .mensagem-erro {
   font-size: 12px;
   color: var(--cor-erro);
   min-height: 14px;
 }
 
+/* Botão "Comentar", alinhado à esquerda do formulário */
 .botao-comentar {
   align-self: flex-start;
   background-color: var(--cor-primaria);
@@ -235,6 +303,7 @@
 
 /* --- Reunião 5: painel de atualização de status, datas do histórico e texto dos comentários --- */
 
+/* Painel com o seletor de novo status, exibido conforme a permissão do usuário */
 .painel-status {
   display: flex;
   align-items: center;
@@ -250,12 +319,14 @@
   display: none;
 }
 
+/* Rótulo do seletor de status */
 .painel-status label {
   font-size: var(--tamanho-texto-pequeno);
   font-weight: 600;
   color: var(--cor-texto-claro);
 }
 
+/* Seletor de novo status */
 .painel-status select {
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-interativo);
@@ -264,6 +335,7 @@
   font-size: var(--tamanho-texto-pequeno);
 }
 
+/* Data e hora de cada registro do histórico, ao lado do texto */
 .data-historico {
   color: var(--cor-texto-claro);
   font-family: var(--fonte-destaque);
@@ -271,6 +343,7 @@
   margin-left: var(--espaco-pequeno);
 }
 
+/* Nome do autor do comentário, em negrito */
 .autor-comentario {
   font-weight: 600;
   color: var(--cor-texto);

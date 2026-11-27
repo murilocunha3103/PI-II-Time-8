@@ -1,4 +1,5 @@
--- Autor: Arthur de Senna Nardi Cortina (modelagem do banco de dados do grupo, Estudos de Banco de Dados I)
+-- Autor: Arthur de Senna Nardi Cortina, Gabriel Passarela, João Victor Nunes e Murilo Xavier 
+-- (modelagem do banco de dados do grupo, Estudos de Banco de Dados I)
 -- ============================================================================
 -- Projeto Integrador II - Sistema de Acompanhamento de Demandas de Desenvolvimento
 -- Time 8 | Estudos de Banco de Dados I | PUC-Campinas | Engenharia de Software

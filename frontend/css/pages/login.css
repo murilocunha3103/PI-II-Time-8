@@ -1,15 +1,28 @@
 /* Autor: Gabriel Passarela Silva */
 /* CSS da tela: login */
+/*
+ * Folha de estilos exclusiva da tela de Login.
+ * Cores, espaçamentos, tipografia e raios vêm de variables.css.
+ * Este arquivo define a caixa centralizada de login, os campos de
+ * e-mail e senha, a lista de regras de senha e o botão "Entrar".
+ */
 
+/* ===================================================================
+   LAYOUT DA PÁGINA
+   =================================================================== */
+
+/* Centraliza a caixa de login na tela, na vertical e na horizontal.
+   min-height: 100vh garante que ocupe ao menos a altura da janela. */
 .pagina-login {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  padding: var(--espaco-grande);
+  padding: var(--espaco-grande); /* respiro nas laterais em telas pequenas */
 }
 
+/* Caixa do formulário: ocupa a largura disponível, com limite de 380px */
 .caixa-login {
   background-color: var(--cor-fundo-card);
   border: 2px solid var(--cor-borda-forte);
@@ -19,6 +32,7 @@
   max-width: 380px;
 }
 
+/* Título da tela ("Entrar no sistema") */
 .caixa-login h1 {
   font-family: var(--fonte-destaque);
   font-size: var(--tamanho-titulo-grande);
@@ -26,30 +40,40 @@
   margin-bottom: var(--espaco-pequeno);
 }
 
+/* Subtítulo explicativo logo abaixo do título */
 .subtitulo {
   font-size: var(--tamanho-texto-pequeno);
   color: var(--cor-texto-claro);
   margin-bottom: var(--espaco-grande);
 }
 
+/* ===================================================================
+   FORMULÁRIO E CAMPOS
+   Padrão de cada campo: rótulo em cima, controle embaixo.
+   =================================================================== */
+
+/* Formulário em coluna, com espaçamento entre os campos */
 .formulario-login {
   display: flex;
   flex-direction: column;
   gap: var(--espaco-medio);
 }
 
+/* Agrupa rótulo, campo e mensagem de erro */
 .campo {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
+/* Rótulo acima do campo */
 .campo label {
   font-size: var(--tamanho-texto-pequeno);
   font-weight: 600;
   color: var(--cor-texto-claro);
 }
 
+/* Campo de texto (e-mail ou senha) */
 .campo input {
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-interativo);
@@ -59,18 +83,24 @@
   color: var(--cor-texto);
 }
 
+/* ===================================================================
+   VALIDAÇÃO
+   Estilos aplicados pelo JavaScript da tela (validações de e-mail e senha).
+   =================================================================== */
 
+/* Borda vermelha no campo que falhou na validação */
 .campo input.campo-invalido {
   border-color: var(--cor-erro);
 }
 
+/* Mensagem de erro abaixo do campo; altura mínima reservada para não "pular" o layout */
 .mensagem-erro {
   font-size: 12px;
   color: var(--cor-erro);
   min-height: 14px;
 }
 
-
+/* Lista com as regras da senha (tamanho, maiúscula, número etc.) */
 .regras-senha {
   font-size: 12px;
   color: var(--cor-texto-claro);
@@ -78,9 +108,15 @@
   padding-left: 16px;
 }
 
+/* Regra atendida: o item fica verde, indicando ao usuário que ela já está correta */
 .regras-senha li.regra-atendida {
   color: var(--cor-prioridade-baixa);
 }
+
+/* ===================================================================
+   BOTÃO "ENTRAR"
+   Botão principal, com cor primária e texto branco.
+   =================================================================== */
 
 .botao-entrar {
   background-color: var(--cor-primaria);
@@ -99,9 +135,9 @@
   background-color: var(--cor-primaria-escura);
 }
 
-/* Botão desabilitado enquanto a tela espera a resposta da API (Reunião 5) */
+/* Botão desabilitado enquanto a tela espera a resposta da API (Reunião 5),
+   para evitar envios repetidos */
 .botao-entrar:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
-  

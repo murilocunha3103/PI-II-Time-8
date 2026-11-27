@@ -1,6 +1,18 @@
 /* Autor: Gabriel Passarela Silva */
 /* CSS da tela: demanda-form */
+/*
+ * Folha de estilos exclusiva da tela de Cadastro/Edição de Demanda.
+ * Cores, espaçamentos, tipografia e raios vêm de variables.css.
+ * Este arquivo define o layout do formulário, os campos, as mensagens
+ * de validação e os botões de salvar e cancelar.
+ */
 
+/* ===================================================================
+   BARRA DE NAVEGAÇÃO
+   Barra superior padronizada (igual em todas as telas do sistema).
+   =================================================================== */
+
+/* Nome do sistema à esquerda e links à direita, alinhados verticalmente */
 .barra-navegacao {
   display: flex;
   align-items: center;
@@ -10,6 +22,7 @@
   padding: var(--espaco-medio) var(--espaco-grande);
 }
 
+/* Nome do sistema: fonte de destaque, em maiúsculas e levemente espaçado */
 .nome-sistema {
   font-family: var(--fonte-destaque);
   font-size: var(--tamanho-titulo-pequeno);
@@ -19,11 +32,13 @@
   letter-spacing: 1px;
 }
 
+/* Agrupa os links de navegação com espaçamento uniforme */
 .links-navegacao {
   display: flex;
   gap: var(--espaco-grande);
 }
 
+/* Links sem sublinhado; mudam de cor ao passar o mouse */
 .links-navegacao a {
   text-decoration: none;
   color: var(--cor-texto-claro);
@@ -34,21 +49,29 @@
   color: var(--cor-primaria);
 }
 
+/* Destaca o link da página atual (classe aplicada pelo HTML) */
 .link-ativo {
   color: var(--cor-primaria) !important;
 }
 
+/* Nome do usuário logado, em tamanho pequeno */
 .usuario-logado {
   font-size: var(--tamanho-texto-pequeno);
   color: var(--cor-texto-claro);
 }
 
+/* ===================================================================
+   CONTEÚDO E CAIXA DO FORMULÁRIO
+   =================================================================== */
+
+/* Área central mais estreita (600px), adequada a um formulário */
 .conteudo {
   max-width: 600px;
   margin: 0 auto;
   padding: var(--espaco-grande);
 }
 
+/* Título da página ("Nova demanda" ou "Editar demanda") */
 .conteudo h1 {
   font-family: var(--fonte-destaque);
   font-size: var(--tamanho-titulo-grande);
@@ -56,6 +79,7 @@
   margin-bottom: var(--espaco-medio);
 }
 
+/* Caixa que envolve todos os campos, em coluna com espaçamento entre eles */
 .caixa-formulario {
   background-color: var(--cor-fundo-card);
   border: 2px solid var(--cor-borda-forte);
@@ -66,18 +90,26 @@
   gap: var(--espaco-medio);
 }
 
+/* ===================================================================
+   CAMPOS DO FORMULÁRIO
+   Padrão de cada campo: rótulo em cima, controle embaixo.
+   =================================================================== */
+
+/* Agrupa rótulo, controle e mensagem de erro de um campo */
 .campo {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
+/* Rótulo acima do campo (padrão do Padrão Visual do grupo) */
 .campo label {
   font-size: var(--tamanho-texto-pequeno);
   font-weight: 600;
   color: var(--cor-texto-claro);
 }
 
+/* Estilo comum a input, select e textarea */
 .campo input,
 .campo select,
 .campo textarea {
@@ -87,15 +119,20 @@
   font-family: var(--fonte-padrao);
   font-size: var(--tamanho-texto);
   color: var(--cor-texto);
-  outline: none;
+  outline: none; /* o destaque de foco é dado pela cor de borda definida no projeto */
 }
 
+/* Área de descrição: pode ser redimensionada só na vertical */
 .campo textarea {
   resize: vertical;
 }
 
-/* --- Estados de validação (novo nesta etapa) --- */
-/* Aplicada pelo JavaScript no campo que falhou na validação */
+/* ===================================================================
+   ESTADOS DE VALIDAÇÃO
+   Aplicados pelo JavaScript (validações da Reunião 3 e 5).
+   =================================================================== */
+
+/* Borda vermelha no campo que falhou na validação */
 .campo input.campo-invalido,
 .campo select.campo-invalido,
 .campo textarea.campo-invalido {
@@ -121,12 +158,19 @@
   display: none; /* o JavaScript troca pra "block" quando o envio é válido */
 }
 
+/* ===================================================================
+   BOTÕES
+   Salvar (principal) e Cancelar (secundário), seguindo o padrão do grupo.
+   =================================================================== */
+
+/* Linha de botões com espaçamento entre eles */
 .linha-botoes {
   display: flex;
   gap: var(--espaco-pequeno);
   margin-top: var(--espaco-pequeno);
 }
 
+/* Botão principal "Salvar": cor primária, texto branco, altura fixa de 45px */
 .botao-salvar {
   display: flex;
   justify-content: center;
@@ -141,13 +185,15 @@
   font-weight: 600;
   cursor: pointer;
   height: 45px;
-  transition: .3s ease-in-out;
+  transition: .3s ease-in-out; /* transição suave ao mudar de cor */
 }
 
 .botao-salvar:hover {
   background-color: var(--cor-primaria-escura);
 }
 
+/* Botão secundário "Cancelar": fundo transparente e borda fina.
+   É um link, então remove o sublinhado padrão. */
 .botao-cancelar {
   display: flex;
   justify-content: center;
@@ -169,12 +215,13 @@
 
 /* --- Reunião 5: estados do botão e dos campos durante o envio e na edição --- */
 
+/* Botão "Salvar" durante o envio: fica esmaecido e não aceita clique */
 .botao-salvar:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-/* Campos que não podem ser mudados (por exemplo, o projeto de uma demanda já cadastrada) */
+/* Campo de projeto bloqueado na edição de uma demanda já cadastrada */
 .campo select:disabled {
   background-color: var(--cor-fundo);
   color: var(--cor-texto-claro);

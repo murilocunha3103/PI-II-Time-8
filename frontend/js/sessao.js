@@ -1,4 +1,4 @@
-// Autor: Arthur de Senna Nardi Cortina
+// Autor: Arthur de Senna Nardi Cortina, Gabriel Passarela, João Victor Nunes, Kevin Eziquiel e Murilo Xavier
 //
 // Funções de apoio usadas por TODAS as telas (Reunião 5): sessão do usuário (login), mensagens para
 // o usuário, formatação de datas e etiquetas.
